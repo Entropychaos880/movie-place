@@ -2,6 +2,7 @@ import React,{useState,useEffect} from 'react'
 import Search from './components/Search.jsx'
 import Spinner from './components/Spinner.jsx';
 import MovieCard from './components/MovieCard.jsx';
+import { useDebounce } from 'use-debounce';
 
 const API_BASE_URL = 'https://api.themoviedb.org/3';
 
@@ -22,6 +23,10 @@ export default function App(){
     const [errorMessage,setErrorMessage] = useState('');
     const [moviesList, setMoviesList] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
+    
+    const [debounceSearchTerm] = useDebounce(searchTerm, 1000)
+
+   
 
     const fetchMovies = async (query='')=>{
       setIsLoading(true)
@@ -62,9 +67,9 @@ export default function App(){
 
 
     useEffect(()=>{
-      fetchMovies(searchTerm);
+      fetchMovies(debounceSearchTerm);
      
-    },[searchTerm])
+    },[debounceSearchTerm])
 
   return(
 
