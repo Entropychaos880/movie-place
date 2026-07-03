@@ -1,7 +1,7 @@
 import React, {useCallback} from 'react'
 
 export default function Search({searchTerm,setSearchTerm}){
-    const handleSearchInput = useCallback( (e) => setSearchTerm(e.target.value.trimStart()), [setSearchTerm]);
+    const handleSearchInput = useCallback( (e) => setSearchTerm(e.target.value.trimStart()), [searchTerm]);
     return(
         <div className='search' >
             <div>
@@ -11,6 +11,7 @@ export default function Search({searchTerm,setSearchTerm}){
                 placeholder='search through thousands of movies'
                 value={searchTerm}
                 onChange={handleSearchInput}/>
+              
             </div>
         </div>
     )
